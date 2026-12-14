@@ -20,6 +20,14 @@ export async function fetchWithTimeout(url: string, timeoutMs = 90000): Promise<
   }
 }
 
+function decodeBase64Firmware(value: string): Uint8Array {
+  const clean = value.replace(/\\s/g, '')
+  const binary = atob(clean)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
+
 export interface LoadHooks {
   log?: (message: string) => void
   onDetail?: (message: string) => void
@@ -40,7 +48,9 @@ export async function loadFirmware(asset: FirmwareAsset, hooks: LoadHooks = {}):
       onDetail(`正在下载 ${asset.label}…`)
       const response = await fetchWithTimeout(url)
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      const bytes = new Uint8Array(await response.arrayBuffer())
+      const bytes = url.endsWith('.b64')
+        ? decodeBase64Firmware(await response.text())
+        : new Uint8Array(await response.arrayBuffer())
       if (bytes.length !== asset.size) throw new Error(`大小不匹配（${bytes.length} != ${asset.size}）`)
       const hash = await sha256Hex(bytes)
       if (hash.toLowerCase() !== asset.sha.toLowerCase()) {
