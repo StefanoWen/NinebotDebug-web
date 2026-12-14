@@ -21,7 +21,7 @@ export async function fetchWithTimeout(url: string, timeoutMs = 90000): Promise<
 }
 
 function decodeBase64Firmware(value: string): Uint8Array {
-  const clean = value.replace(/\\s/g, '')
+  const clean = value.replace(/\s/g, '')
   const binary = atob(clean)
   const bytes = new Uint8Array(binary.length)
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
