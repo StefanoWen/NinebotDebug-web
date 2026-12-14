@@ -98,6 +98,18 @@ export const ASSETS = {
     size: 412840,
     label: "F2z 110 MAX v865 救砖固件",
   },
+  NZMIX_DIS_V318_STOCK: {
+    file: "NZMIX_DIS_v318_stock.bin",
+    sha: "1e38af0528ecd3727ba160701afa93f089bee0ffbb3f7b97a86c382d15760cd5",
+    size: 102408,
+    label: "NZMIX DIS v3.18 原厂（第三方提供）",
+  },
+  NZMIX_DIS_V314_DISPLAY: {
+    file: "NZMIX_DIS_v314_displayv4.bin",
+    sha: "d074a84e0ce663bb2f620964222ac7c4d69b177df6d53a136374b70f42503d67",
+    size: 102408,
+    label: "NZMIX DIS v3.14 displayv4（第三方提供）",
+  },
   TFT_STOCK: {
     file: "TFT_Z019CYX25E8C8297_v341_blueEncrypt.bin",
     sha: "6610f143cc2c11b0ede7815db923e775f0751aea42653995b7eb063c02583bfa",
@@ -109,9 +121,10 @@ export const ASSETS = {
 export type AssetKey = keyof typeof ASSETS
 
 /** 固件下载镜像（上游 MIT 仓库的固定 commit，保证 sha256 永远对得上） */
-const UPSTREAM_COMMIT = '1f6d60703d94b2a949019ea2cb14d70b1408a957'
+const UPSTREAM_COMMIT = '551612ff9b7e82ee999178cb5ca1f33b35423759'
 
 export const MIRRORS: Array<(file: string) => string> = [
+  (file) => `/firmware/${file}.b64`,
   (file) => `https://cdn.jsdelivr.net/gh/EVWD1337/NinebotDebug@${UPSTREAM_COMMIT}/app/src/main/assets/${file}`,
   (file) => `https://raw.githubusercontent.com/EVWD1337/NinebotDebug/${UPSTREAM_COMMIT}/app/src/main/assets/${file}`,
 ]
