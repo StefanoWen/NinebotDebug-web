@@ -21,6 +21,7 @@ export const MODELS: ModelInfo[] = [
   { id: 'mmax2', name: 'Mmax2 110P', board: 'DIS', desc: 'v6.4.1' },
   { id: 'mzmix25', name: 'MZ MIX 25', board: 'DIS', desc: 'v3.1.5' },
   { id: 'f2z', name: 'F2z 110 MAX', board: 'DIS', desc: 'v865' },
+  { id: 'nzmix', name: 'NZMIX（手动选择）', board: 'DIS', desc: 'DIS v3.18 原厂 / v3.14 displayv4' },
   { id: 'tft', name: '彩屏 TFT', board: 'TFT', desc: 'v341' },
 ]
 
@@ -45,6 +46,9 @@ const KEY_TO_MODEL: Record<string, string> = {
   F2Z_STOCK: 'f2z',
   F2Z_SPEED: 'f2z',
   F2Z_RESCUE: 'f2z',
+
+  NZMIX_DIS_V318_STOCK: 'nzmix',
+  NZMIX_DIS_V314_DISPLAY: 'nzmix',
 
   TFT_STOCK: 'tft',
 }
