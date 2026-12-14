@@ -35,6 +35,9 @@ export const FIRMWARE_LABELS: Record<string, FirmwareLabel> = {
   F2Z_SPEED: { name: 'F2z 110 MAX · 显示解锁', kind: '解锁' },
   F2Z_RESCUE: { name: 'F2z 110 MAX · 救砖包', kind: '救砖', note: '仅在引导层拒绝原厂 RAW 时使用' },
 
+  NZMIX_DIS_V318_STOCK: { name: 'NZMIX · DIS v3.18 原厂', kind: '原厂', note: '第三方提供；仅完成文件大小与 SHA-256 校验，封装格式、目标板兼容性和实车恢复能力均未验证。' },
+  NZMIX_DIS_V314_DISPLAY: { name: 'NZMIX · DIS v3.14 displayv4', kind: '解锁', note: '第三方提供；非原厂显示固件。封装格式、目标板兼容性和实车刷写结果均未验证。请勿当作已验证的解锁方案。' },
+
   TFT_STOCK: { name: '彩屏 · 原厂固件 v341', kind: '原厂' },
 }
 
