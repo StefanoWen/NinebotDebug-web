@@ -75,6 +75,6 @@ export async function readLocalFirmware(file: File): Promise<Uint8Array> {
 /** 按板卡分组列出固件 */
 export function assetsByBoard(board: 'DIS' | 'TFT'): Array<{ key: string; asset: FirmwareAsset }> {
   return Object.entries(ASSETS)
-    .filter(([key]) => (board === 'DIS' ? key.startsWith('DIS') : key.startsWith('TFT')))
+    .filter(([key]) => (board === 'TFT' ? key.startsWith('TFT') : !key.startsWith('TFT')))
     .map(([key, asset]) => ({ key, asset: asset as FirmwareAsset }))
 }
