@@ -35,8 +35,10 @@ Cloudflare 只托管网页静态资源。Web Bluetooth API 在用户手机浏览
 
 iOS 仍需使用支持 Web Bluetooth 的浏览器（例如 Bluefy）；普通 iOS Safari / Chrome 不会因为站点部署在 Cloudflare 而获得 Web Bluetooth 支持。
 
-## 5. 固件文件的当前加载方式
+## 5. 固件文件与离线缓存
 
-当前 `src/data/assets.ts` 中的内置固件清单使用固定上游 commit 的 jsDelivr / GitHub Raw 镜像下载，并在浏览器端校验文件大小及 SHA-256。也就是说，部署本网页本身不会自动把这些 BIN 固件复制到 Cloudflare Static Assets；首次下载固件仍需要访问相应外部镜像。
+`public/firmware/` 内的 `.bin.b64` 文件随网页一起部署到 Cloudflare Static Assets。页面首次加载固件时先读取同源静态资源，解码后校验原始 BIN 的文件大小及 SHA-256；本地静态资源不可用时，再回退到固定上游 commit 的 jsDelivr / GitHub Raw 镜像。
 
-如需完全由 Cloudflare 托管固件，需要另行把确认来源和 SHA-256 的 BIN 文件加入 `public/firmware/`，再调整固件加载器。不要仅凭文件名或 SHA 清单就把未经验证的固件标记为可安全刷写。
+Service Worker 会缓存同源固件资源，因此每份固件至少成功加载并校验一次后，后续可在离线状态使用。清除浏览器站点数据或更换设备后，需要重新联网加载。
+
+NZMIX 的 v3.18 stock 与 v3.14 displayv4 均来自上游项目标注的第三方上传，虽然文件大小与 SHA-256 已记录，但 OTA 封装格式、目标板兼容性及实车刷写/恢复能力尚未验证；界面会持续显示风险说明，不应视为已验证可安全刷写。
