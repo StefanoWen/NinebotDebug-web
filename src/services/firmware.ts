@@ -20,6 +20,14 @@ export async function fetchWithTimeout(url: string, timeoutMs = 90000): Promise<
   }
 }
 
+function decodeBase64Firmware(value: string): Uint8Array {
+  const clean = value.trim()
+  const binary = atob(clean)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
+
 export interface LoadHooks {
   log?: (message: string) => void
   onDetail?: (message: string) => void
@@ -40,7 +48,9 @@ export async function loadFirmware(asset: FirmwareAsset, hooks: LoadHooks = {}):
       onDetail(`正在下载 ${asset.label}…`)
       const response = await fetchWithTimeout(url)
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      const bytes = new Uint8Array(await response.arrayBuffer())
+      const bytes = url.endsWith('.b64')
+        ? decodeBase64Firmware(await response.text())
+        : new Uint8Array(await response.arrayBuffer())
       if (bytes.length !== asset.size) throw new Error(`大小不匹配（${bytes.length} != ${asset.size}）`)
       const hash = await sha256Hex(bytes)
       if (hash.toLowerCase() !== asset.sha.toLowerCase()) {
@@ -65,6 +75,6 @@ export async function readLocalFirmware(file: File): Promise<Uint8Array> {
 /** 按板卡分组列出固件 */
 export function assetsByBoard(board: 'DIS' | 'TFT'): Array<{ key: string; asset: FirmwareAsset }> {
   return Object.entries(ASSETS)
-    .filter(([key]) => (board === 'DIS' ? key.startsWith('DIS') : key.startsWith('TFT')))
+    .filter(([key]) => (board === 'TFT' ? key.startsWith('TFT') : !key.startsWith('TFT')))
     .map(([key, asset]) => ({ key, asset: asset as FirmwareAsset }))
 }

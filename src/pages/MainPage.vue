@@ -530,6 +530,7 @@ function scrollLogToBottom(): void {
 /* ------------------------------------------------------------ 风险确认条目 */
 const flashWarnings = computed(() => [
   `本次目标：${selectedModel.value?.name ?? '未选择车型'} · ${selected.value?.label.name ?? '未选择固件'}`,
+  ...(selected.value?.label.note ? [`固件提示：${selected.value.label.note}`] : []),
   '写错车型、板卡（仪表 / 彩屏）或固件包，可能导致仪表黑屏、车辆无法启动、动力异常，甚至需要拆机或编程器恢复。',
   '刷写全程保持车辆上电：不要锁车、不要断电、不要锁屏、不要离开蓝牙范围。',
   '刷写途中不要退出页面 / 关闭浏览器 / 离开蓝牙范围，否则可能刷写失败导致仪表无法开机。',
