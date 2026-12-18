@@ -35,8 +35,18 @@ export const FIRMWARE_LABELS: Record<string, FirmwareLabel> = {
   F2Z_SPEED: { name: 'F2z 110 MAX · 显示解锁', kind: '解锁' },
   F2Z_RESCUE: { name: 'F2z 110 MAX · 救砖包', kind: '救砖', note: '仅在引导层拒绝原厂 RAW 时使用' },
 
-  NZMIX_DIS_V318_STOCK: { name: 'NZMIX · DIS v3.18 原厂', kind: '原厂', note: '第三方提供；仅完成文件大小与 SHA-256 校验，封装格式、目标板兼容性和实车恢复能力均未验证。' },
-  NZMIX_DIS_V314_DISPLAY: { name: 'NZMIX · DIS v3.14 displayv4', kind: '解锁', note: '第三方提供；非原厂显示固件。封装格式、目标板兼容性和实车刷写结果均未验证。请勿当作已验证的解锁方案。' },
+  NZMIX_DIS_V314_STOCK: { name: 'NZMIX · DIS V1.3.14 原厂恢复', kind: '原厂', note: '用户提供；上游 2.9.1 已将此版本设为原厂恢复入口，但实车恢复能力仍未验证。' },
+  NZMIX_DIS_V314_DISPLAY: { name: 'NZMIX · DIS V1.3.14 displayv4', kind: '解锁', note: 'Zeus 提供的第三方显示固件；OTA 封装格式、目标板兼容性与实车刷写结果未验证。' },
+  NZMIX_DIS_PURPLE_STROBE: { name: 'NZMIX · 加速紫色爆闪解25', kind: '解锁', note: '第三方用户上传；非原厂恢复包，尚未做实车刷写验证。' },
+
+  F90M_STOCK: { name: 'F90M / 老款 FZMix · V2.5.11 原厂恢复', kind: '原厂', note: '用户提供；尚未进行实车刷写验证。' },
+  F90M_SPEED: { name: 'F90M / 老款 FZMix · V2.5.11 解速', kind: '解速', note: '第三方用户上传；尚未进行实车刷写验证。' },
+
+  VZMIX_STOCK: { name: 'VZ MIX · v3.2.7 原厂', kind: '原厂', note: '第三方用户上传；尚未进行实车刷写验证。' },
+  VZMIX_SPEED: { name: 'VZ MIX · v3.2.7 解速', kind: '解速', note: '第三方用户上传；尚未进行实车刷写验证。' },
+
+  MZ1_30_STOCK: { name: 'MZ1 30 · v2.0.4 原厂', kind: '原厂', note: '第三方用户上传；尚未进行实车刷写验证。' },
+  MZ1_30_SPEED_KW: { name: 'MZ1 30 · v2.0.4 解速 + KW', kind: '解锁', note: '第三方用户上传；尚未进行实车刷写验证。' },
 
   TFT_STOCK: { name: '彩屏 · 原厂固件 v341', kind: '原厂' },
 }

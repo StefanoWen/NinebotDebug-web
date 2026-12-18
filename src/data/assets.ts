@@ -98,17 +98,59 @@ export const ASSETS = {
     size: 412840,
     label: "F2z 110 MAX v865 救砖固件",
   },
-  NZMIX_DIS_V318_STOCK: {
-    file: "NZMIX_DIS_v318_stock.bin",
-    sha: "1e38af0528ecd3727ba160701afa93f089bee0ffbb3f7b97a86c382d15760cd5",
+  NZMIX_DIS_V314_STOCK: {
+    file: "NZMIX_DIS_v314_stock.bin",
+    sha: "3ac421aebd2fadc6026a8daa559b51108f7b76c91d9940c55c7da5866c98d380",
     size: 102408,
-    label: "NZMIX DIS v3.18 原厂（第三方提供）",
+    label: "NZMIX DIS V1.3.14 原厂恢复（用户提供）",
   },
   NZMIX_DIS_V314_DISPLAY: {
     file: "NZMIX_DIS_v314_displayv4.bin",
     sha: "d074a84e0ce663bb2f620964222ac7c4d69b177df6d53a136374b70f42503d67",
     size: 102408,
     label: "NZMIX DIS v3.14 displayv4（第三方提供）",
+  },
+  NZMIX_DIS_PURPLE_STROBE: {
+    file: "NZMIX_DIS_ThirdParty_PurpleStrobe.bin",
+    sha: "6066979f355701cf663248c2269c828cb62013d2e1369154fe588c48b19c8747",
+    size: 102408,
+    label: "NZMIX 加速紫色爆闪解25（第三方上传）",
+  },
+  F90M_STOCK: {
+    file: "F90M_DIS_v2_5_11_stock.bin",
+    sha: "f81b55eac73154d1d172dd04fd499adad5d2af99d95bb5639476117db5721e17",
+    size: 103688,
+    label: "F90M / 老款 FZMix V2.5.11 原厂恢复",
+  },
+  F90M_SPEED: {
+    file: "F90M_DIS_v2_5_11_speed.bin",
+    sha: "a55c25797249abb41282b1095c1d096d46562d8d8e8e663c3e4d99c56ea9a12c",
+    size: 103688,
+    label: "F90M / 老款 FZMix V2.5.11 解速（第三方）",
+  },
+  VZMIX_STOCK: {
+    file: "VZMIX_DIS_v3_2_7_stock.bin",
+    sha: "c6fec3c61b19a26b4b8e0c13e858a9d1d9ef21780ac816309944a8869b08734c",
+    size: 99888,
+    label: "VZ MIX v3.2.7 原厂（第三方上传）",
+  },
+  VZMIX_SPEED: {
+    file: "VZMIX_DIS_v3_2_7_speed.bin",
+    sha: "99d1da481d9b840d6dc93832f6f8b0e861500fe8c97161cdbf709e387fe23e62",
+    size: 99888,
+    label: "VZ MIX v3.2.7 解速（第三方上传）",
+  },
+  MZ1_30_STOCK: {
+    file: "MZ1_30_DIS_v2_0_4_stock.bin",
+    sha: "01f9ae9a0d97ad2ec249cd91a7e3d6f72966a82d85221165a961a26fa35de80b",
+    size: 367104,
+    label: "MZ1 30 v2.0.4 原厂（第三方上传）",
+  },
+  MZ1_30_SPEED_KW: {
+    file: "MZ1_30_DIS_v2_0_4_speed_kw.bin",
+    sha: "af40988b50df9ca53ca9f7d3587661e673ca4394d25ab6a44b678f5dbd1028d5",
+    size: 367104,
+    label: "MZ1 30 v2.0.4 解速 + KW（第三方上传）",
   },
   TFT_STOCK: {
     file: "TFT_Z019CYX25E8C8297_v341_blueEncrypt.bin",
@@ -122,9 +164,12 @@ export type AssetKey = keyof typeof ASSETS
 
 /** 固件下载镜像（上游 MIT 仓库的固定 commit，保证 sha256 永远对得上） */
 const UPSTREAM_COMMIT = '551612ff9b7e82ee999178cb5ca1f33b35423759'
+const UPSTREAM_COMMIT_291 = 'f97dffc6182c8f39a7a1a8666ec7cee7e7a1e87c'
 
 export const MIRRORS: Array<(file: string) => string> = [
   (file) => `/firmware/${file}.b64`,
+  (file) => `https://cdn.jsdelivr.net/gh/EVWD1337/NinebotDebug@${UPSTREAM_COMMIT_291}/app/src/main/assets/${file}`,
+  (file) => `https://raw.githubusercontent.com/EVWD1337/NinebotDebug/${UPSTREAM_COMMIT_291}/app/src/main/assets/${file}`,
   (file) => `https://cdn.jsdelivr.net/gh/EVWD1337/NinebotDebug@${UPSTREAM_COMMIT}/app/src/main/assets/${file}`,
   (file) => `https://raw.githubusercontent.com/EVWD1337/NinebotDebug/${UPSTREAM_COMMIT}/app/src/main/assets/${file}`,
 ]
